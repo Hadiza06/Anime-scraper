@@ -1,10 +1,25 @@
+from bs4 import BeautifulSoup
 import requests as req
 
 
 
-url = "https://myanimelist.net/anime/1535/Death_Note"
 
-response = req.get(url)
+def extraire_titre(url):
+    response = req.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    #print(soup.prettify()[:500])
+    title_tag = soup.find('h1')
+    return title_tag.text
 
-print(response.text[:500])
-print(response.status_code)
+
+
+
+
+
+url_death_note = "https://myanimelist.net/anime/1535/Death_Note"
+titre = extraire_titre(url_death_note)
+print(f"Titre : {titre}")
+
+
+
+#print(response.text[:500])
